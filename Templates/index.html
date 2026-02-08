@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Industry News Aggregator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .article { border-bottom: 1px solid #ccc; padding: 10px 0; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+
+<h1>Industry News Aggregator</h1>
+
+<form method="POST">
+    <label>Select Industry:</label>
+    <select name="industry">
+        <option value="technology">Technology</option>
+        <option value="business">Business</option>
+        <option value="health">Health</option>
+        <option value="science">Science</option>
+        <option value="sports">Sports</option>
+    </select>
+    <button type="submit">Get News</button>
+</form>
+
+<h2>Latest {{ industry.capitalize() }} News</h2>
+
+{% for article in articles %}
+    <div class="article">
+        <h3>{{ article.title }}</h3>
+        <p>{{ article.description }}</p>
+        <a href="{{ article.url }}" target="_blank">Read more</a>
+    </div>
+{% else %}
+    <p>No articles found.</p>
+{% endfor %}
+
+</body>
+</html>
